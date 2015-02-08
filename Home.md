@@ -48,10 +48,12 @@ Rows and columns are treated identically, so it doesn't matter if you want to lo
     Row row = sheet.Row(42);
     Column column = sheet.Column(2);
 
-Again, the Row() and Column() methods are just shortcuts for the following LINQ queries:
+Again, the `Row()` and `Column()` methods are just shortcuts for LINQ queries:
 
     Row row = sheet.Rows.Where(r => r.Index == index).SingleOrDefault();
     Column column = sheet.Columns.Where(c => c.Index == index).SingleOrDefault();
+
+The number of shortcut methods in the library are kept to a minimum, but since sheets, rows, columns and cells are all returned as generic `IEnumerable<T>` collections, you still got infinite flexibility to select what you need with LINQ queries.
 
 ## Cells
 
