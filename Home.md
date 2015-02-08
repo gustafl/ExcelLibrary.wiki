@@ -33,25 +33,25 @@ The `Sheets` property, like most collections in ExcelLibrary, is an `IEnumerable
         ...
     }
 
-## Looping through columns
+### Looping through columns
 
 Rows and columns are treated identically, so it doesn't matter if you want to loop through your data row by row, or column by column. Use the `Columns` property to get all columns on a sheet:
 
     var columns = sheet.Columns;
 
-## Get a specific row or column
+### Get a specific row or column
 
     Row row = sheet.Row(42);
     Column column = sheet.Column(2);
 
-## Get all cells on a row or in a column
-
-    var cells = sheet.Row(42);
-    Column column = sheet.Column(2);
-
 ## Cells
 
-Cells are the leaf nodes of the library. Apart from storing the cell value, they also contain properties for the cells datatype.
+Cells are the leaf nodes of the library. Apart from storing the cell value, cells also contain a property for the datatype (not implemented yet), and references to its parent row and column.
+
+### Get all cells in a row or column
+
+    var cellsInRow = row.Cells;
+    var cellsInColumn = column.Cells;
 
 ## Options
 
@@ -62,8 +62,10 @@ When opening a workbook, you can set options. So far, there is only one option t
     options.IncludeHidden = true;
     workbook.Open("Book1.xlsx", options);
 
-The `IncludeHidden` property is set to false by deafult, which means that hidden sheets, rows and columns are not returned by the library. Set the property to true to return everything.
+The `IncludeHidden` property is set to false by deafult, which means that hidden sheets, rows and columns are ignored by the library. Set the property to true to return everything.
 
 ## Parent properties
 
-There's a natural hierarchy from the workbook to sheets, to rows and columns, and to cells. Each object is aware of its parent, so you can easily find a cell's column, its sheet or even its workbook.
+There's a natural hierarchy from the workbook to sheets, to rows and columns, and to cells. Each object is aware of its parent, so you can easily find a cell's row, its sheet or even its workbook:
+
+    Workbook workbook = cell.Row.Sheet.Workbook;
