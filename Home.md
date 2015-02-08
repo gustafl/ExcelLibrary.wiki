@@ -64,6 +64,10 @@ Cells are the leaf nodes of the library. Apart from storing the cell value, cell
     var cellsInRow = row.Cells;
     var cellsInColumn = column.Cells;
 
+### Get cell values
+
+    string text = cell.Value;
+
 ## Options
 
 When opening a workbook, you can set options. So far, there is only one option to set.
@@ -73,10 +77,10 @@ When opening a workbook, you can set options. So far, there is only one option t
     options.IncludeHidden = true;
     workbook.Open("Book1.xlsx", options);
 
-The `IncludeHidden` property is set to false by deafult, which means that hidden sheets, rows and columns are ignored by the library. Set the property to true to return everything.
+The `IncludeHidden` property is set to false by default, which means that hidden sheets, rows and columns are ignored by the library. Set the property to true to return everything.
 
 ## Parent properties
 
-There's a natural hierarchy from the workbook to sheets, to rows and columns, and to cells. Each object is aware of its parent, so you can easily find a cell's row, its sheet or even its workbook:
+There's a natural hierarchy from the workbook to sheets, to rows and columns, to cells. Each object is aware of its parent, so you can easily find a cell's row, its sheet or even its workbook:
 
-    Workbook workbook = cell.Row.Sheet.Workbook;
+    Workbook currentWorkbook = cell.Row.Sheet.Workbook;
