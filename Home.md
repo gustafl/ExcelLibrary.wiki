@@ -1,0 +1,69 @@
+# Examples
+
+Let's begin with a few examples.
+
+## Workbooks and sheets
+
+### Opening a workbook
+
+    Workbook workbook = new Workbook();
+    workbook.Open("Book1.xlsx");
+
+### Getting a list of sheets
+
+    var sheets = workbook.Sheets;
+    foreach (Sheet sheet in sheets)
+    {
+        Console.WriteLine(sheet.Name);
+    }
+
+The `Sheets` property, like most collections in ExcelLibrary, is an `IEnumerable`.
+
+### Getting a specific sheet
+
+    Sheet sheet = workbook.Sheet("Sheet1");
+
+## Rows and Columns
+
+### Looping through rows
+
+    var rows = sheet.Rows;
+    foreach (Row row in rows)
+    {
+        ...
+    }
+
+## Looping through columns
+
+Rows and columns are treated identically, so it doesn't matter if you want to loop through your data row by row, or column by column. Use the `Columns` property to get all columns on a sheet:
+
+    var columns = sheet.Columns;
+
+## Get a specific row or column
+
+    Row row = sheet.Row(42);
+    Column column = sheet.Column(2);
+
+## Get all cells on a row or in a column
+
+    var cells = sheet.Row(42);
+    Column column = sheet.Column(2);
+
+## Cells
+
+Cells are the leaf nodes of the library. Apart from storing the cell value, they also contain properties for the cells datatype.
+
+## Options
+
+When opening a workbook, you can set options. So far, there is only one option to set.
+
+    Workbook workbook = new Workbook();
+    WorkbookOptions options = new WorkbookOptions();
+    options.IncludeHidden = true;
+    workbook.Open("Book1.xlsx", options);
+
+The `IncludeHidden` property is set to false by deafult, which means that hidden sheets, rows and columns are not returned by the library. Set the property to true to return everything.
+
+## Parent properties
+
+There's a natural hierarchy from the workbook to sheets, to rows and columns, and to cells. Each object is aware of its parent, so you can easily find a cell's column, its sheet or even its workbook.
