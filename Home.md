@@ -23,6 +23,10 @@ The `Sheets` property, like most collections in ExcelLibrary, is an `IEnumerable
 
     Sheet sheet = workbook.Sheet("Sheet1");
 
+This is just a shortcut for
+
+    Sheet sheet = workbook.Sheets.Where(s => s.Name == name).SingleOrDefault();
+
 ## Rows and Columns
 
 ### Looping through rows
@@ -43,6 +47,11 @@ Rows and columns are treated identically, so it doesn't matter if you want to lo
 
     Row row = sheet.Row(42);
     Column column = sheet.Column(2);
+
+Again, the Row() and Column() methods are just shortcuts for the following LINQ queries:
+
+    Row row = sheet.Rows.Where(r => r.Index == index).SingleOrDefault();
+    Column column = sheet.Columns.Where(c => c.Index == index).SingleOrDefault();
 
 ## Cells
 
