@@ -84,3 +84,24 @@ The `IncludeHidden` property is set to false by default, which means that hidden
 There's a natural hierarchy from the workbook to sheets, to rows and columns, to cells. Each object is aware of its parent, so you can easily find a cell's row, its sheet or even its workbook:
 
     Workbook currentWorkbook = cell.Row.Sheet.Workbook;
+
+## Exception handling
+
+The library doesn't do much exception handling; it simply assumes that the Excel file has not been tampered with. The two most common exceptions you'll encounter are `FileNotFoundException` and `IOException`, and those should be handled in your own application:
+
+    try
+    {
+        Workbook workbook = new Workbook();
+        workbook.Open("Book1.xlsx");
+        ...
+    }
+    catch (System.IO.FileNotFoundException)
+    {
+        Console.WriteLine("The file cannot be found.");
+        return;
+    }
+    catch (System.IO.IOException)
+    {
+        Console.WriteLine("The file is already opened.");
+        return;
+    }
