@@ -4,10 +4,11 @@ There's a unit test project in the works. This page describes the tests planned 
 
 * Open a file.
 * Open a file with options.
-* List all sheets except hidden
-* List all sheets including hidden
+* Count sheets excluding hidden
+* Count sheets including hidden
 * Get `Workbook.File`.
 * Get `Workbook.Options`.
+* Get `Workbook.Options` when workbook was opened without options.
 * Get shared strings count.
 
 Note: Can you test `LoadWorkbookXml()`, `LoadWorkbookXmlRels()`, and `LoadSharedStrings()` separately? Can you test private methods at all?
