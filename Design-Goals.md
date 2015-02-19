@@ -11,3 +11,7 @@ The aim is to simplify reading from and writing data to `.xlsx` workbooks (creat
 ## No Dependencies
 
 The library should not be built on any existing Excel API, such as _Open XML SDK_, _OLE DB_, or _Primary Interop Assembly (PIA)_. The first is unwieldy, confusing and requires a large dependency. The other two are outdated. The dependencies of ExcelLibrary should be limited to the .NET Framework (4.5 and above). This design choice makes ExcelLibrary very small (less than 25 kb) and easy to include in other solutions.
+
+## Efficient
+
+In most cases, you probably want to read from (or write to) a particular sheet in a workbook. Opening the whole workbook and loading all data on all sheets is not efficient. Therefore, loading a workbook doesn't load the contents of its sheets, only sheet metadata, such as name, id, and path (within the zipped Excel document). After loading the workbook, you load each sheet separately.
