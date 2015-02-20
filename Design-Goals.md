@@ -6,12 +6,8 @@ The API should be as simple and intuitive as possible, and everything about it s
 
 ## Limtited but extendable
 
-The aim is to simplify reading from and writing data to `.xlsx` workbooks (creating new workbooks may be implemented later). All other Excel functionality, such as formulas, layout, and diagrams are out of scope with this library. The properties and methods available should be limted to what you typically need, rather than overloading the API with every possible variant. Most classes return IEnumerable collections to make it easy to find what you need using LINQ, when the built-in properties and methods are not enough.
+The aim of the project is to simplify reading from and writing to Excel workbooks (.xlsx). The library can distinguish values of different data types (using the `Cell.Type` property), but does not supporting any formatting properties. Creating new workbooks is not supported per se, but achievable by including a template workbook in your project. Thanks to the use of `IEnumerable<T>` collections in the library, you can query most objects using LINQ.
 
 ## No Dependencies
 
-The library should not be built on any existing Excel API, such as _Open XML SDK_, _OLE DB_, or _Primary Interop Assembly (PIA)_. The first is unwieldy, confusing and requires a large dependency. The other two are outdated. The dependencies of ExcelLibrary should be limited to the .NET Framework (4.5 and above). This design choice makes ExcelLibrary very small (less than 25 kb) and easy to include in other solutions.
-
-## Efficient
-
-In most cases, you probably want to read from (or write to) a particular sheet in a workbook. Opening the whole workbook and loading all data on all sheets is not efficient. Therefore, loading a workbook doesn't load the contents of its sheets, only sheet metadata, such as name, id, and path (within the zipped Excel document). After loading the workbook, you load each sheet separately.
+The library is not built on any existing Excel API, such as _Open XML SDK_, _OLE DB_, or _Primary Interop Assembly (PIA)_. The first is unwieldy, confusing and requires a large dependency. The other two are outdated. The dependencies of ExcelLibrary are limited to the _.NET Framework_ (4.5 and above). This design choice makes ExcelLibrary very small (less than 25 kb) and easy to include in other solutions.
