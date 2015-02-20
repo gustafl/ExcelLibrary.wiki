@@ -1,23 +1,18 @@
-There's a unit test project in the works. This page describes the tests planned for each class:
+There's a unit test project in the works. This page describes the tests planned for each class.
 
-## Workbook
+### `Workbook` and `WorkbookOptions`
 
 * Open a file.
-* Open a file with options.
-* Count sheets excluding hidden
-* Count sheets including hidden
+* Open a file with `IncludeHidden` set to `true`.
 * Get `Workbook.File`.
-* Get `Workbook.Options`.
-* Get `Workbook.Options` when workbook was opened without options.
-* Get shared strings count.
+* Get `Workbook.Options.IncludeHidden`.
+* Get sheets excluding hidden.
+* Get sheets including hidden.
+* Get shared strings.
 
-Note: Can you test `LoadWorkbookXml()`, `LoadWorkbookXmlRels()`, and `LoadSharedStrings()` separately? Can you test private methods at all?
+The above tests are fully implemented.
 
-## WorkbookOptions
-
-See Workbook.
-
-## Sheet
+### Sheet
 
 * Get `Sheet.Name`.
 * Get `Sheet.Id`.
@@ -40,19 +35,19 @@ See Workbook.
 * Get a non-existing Column by index and make sure it returns null.
 * Get hidden columns.
 
-## Row
+### Row
 
 * Get Row properties (Index, Hidden, and Sheet).
 * Get all cells.
 * Get a cell by (column) index.
 
-## Column
+### Column
 
 * Get Column properties (Index, Hidden, and Sheet).
 * Get all cells.
 * Get a cell by (row) index.
 
-## Cell
+### Cell
 
 * Get Cell properties (Type, Value)
 * Get row index.
