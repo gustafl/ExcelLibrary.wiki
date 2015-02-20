@@ -48,19 +48,23 @@ These tests attempts to provoke exceptions. In all cases, the library should ret
 
 ### Row
 
-* Get Row properties (Index, Hidden, and Sheet).
-* Get all cells.
-* Get a cell by (column) index.
-
+* Get `Row.Index`.
+* Get `Row.Hidden`.
+* Get `Row.Sheet`.
+* Get all cells in row.
+* Get a cell in row by index.
 
 ### Column
 
-* Get Column properties (Index, Hidden, and Sheet).
-* Get all cells.
-* Get a cell by (row) index.
+* Get `Column.Index`.
+* Get `Column.Hidden`.
+* Get `Column.Sheet`.
+* Get all cells in column.
+* Get a cell in column by index.
 
 ### Cell
 
 * Get Cell properties (Type, Value)
+
 * Get row index.
 * Get column index.
