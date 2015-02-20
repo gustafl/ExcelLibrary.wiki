@@ -1,6 +1,6 @@
 There's a unit test project in the works. This page describes the tests planned for each class.
 
-### `Workbook` and `WorkbookOptions`
+## `Workbook` and `WorkbookOptions`
 
 * Open a file.
 * Open a file with `IncludeHidden` set to `true`.
@@ -12,34 +12,46 @@ There's a unit test project in the works. This page describes the tests planned 
 
 The above tests are fully implemented.
 
-### Sheet
+## `Sheet`
 
 * Get `Sheet.Name`.
 * Get `Sheet.Id`.
 * Get `Sheet.Path`.
-* Get `Sheet.Name`.
+* Get `Sheet.Hidden`.
 * Open a sheet.
-* Get `Sheet.Rows` count.
-* Get `Sheet.Rows` count before calling `Sheet.Open()`.
-* Get `Sheet.Columns` count.
+* Get rows excluding hidden.
+* Get columns excluding hidden.
+* Get rows including hidden.
+* Get columns including hidden.
+* Get a row by index.
+* Get a column by index.
+* Get all cells on sheet.
+* Get a cell by row index and column index.
+* Get a cell by name.
+
+### Integrity checks
+
 * Make sure the total number of cells are the same in `Sheet.Rows` and `Sheet.Columns`.
-* Get all cells.
-* Get all cells on an empty sheet and make sure it returns an empty enumerable if possible, otherwise null.
-* Get a Sheet.Cell() by row index and column index.
-* Get a non-existing Sheet.Cell() by row index and column index and make sure it returns null.
-* Get a Sheet.Cell() by name.
-* Get a non-existing Sheet.Cell() by name and make sure it returns null.
-* Get a Row by index.
-* Get a non-existing Row by index and make sure it returns null.
-* Get a Column by index.
-* Get a non-existing Column by index and make sure it returns null.
-* Get hidden columns.
+
+### Failure checks
+
+These tests attempts to provoke exceptions. In all cases, the library should return null or empty collections rather than throwing exceptions.
+
+* Try get rows before calling `Sheet.Open()`.
+* Try get a non-existing row by index.
+* Try get a non-existing column by index.
+* Try get a hidden row with `IncludeHidden` set to `false`.
+* Try get a hidden column with `IncludeHidden` set to `false`.
+* Try get all cells on an empty sheet.
+* Try get a non-existing cell by row index and column index.
+* Try get a non-existing cell by name.
 
 ### Row
 
 * Get Row properties (Index, Hidden, and Sheet).
 * Get all cells.
 * Get a cell by (column) index.
+
 
 ### Column
 
