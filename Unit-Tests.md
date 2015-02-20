@@ -1,6 +1,6 @@
 There's a unit test project in the works. This page describes the tests planned for each class.
 
-## `Workbook` and `WorkbookOptions`
+## Workbook and WorkbookOptions
 
 * Open a file.
 * Open a file with `IncludeHidden` set to `true`.
@@ -12,7 +12,7 @@ There's a unit test project in the works. This page describes the tests planned 
 
 The above tests are fully implemented.
 
-## `Sheet`
+## Sheet
 
 * Get `Sheet.Name`.
 * Get `Sheet.Id`.
@@ -46,7 +46,7 @@ These tests attempts to provoke exceptions. In all cases, the library should ret
 * Try get a non-existing cell by row index and column index.
 * Try get a non-existing cell by name.
 
-## `Row`
+## Row
 
 * Get `Row.Index`.
 * Get `Row.Hidden`.
@@ -54,7 +54,7 @@ These tests attempts to provoke exceptions. In all cases, the library should ret
 * Get all cells in row.
 * Get a cell in row by index.
 
-## `Column`
+## Column
 
 * Get `Column.Index`.
 * Get `Column.Hidden`.
@@ -62,7 +62,7 @@ These tests attempts to provoke exceptions. In all cases, the library should ret
 * Get all cells in column.
 * Get a cell in column by index.
 
-## `Cell`
+## Cell
 
 * Get `Cell.Type`.
 * Get `Cell.Value`.
