@@ -4,7 +4,7 @@ This page lists the main design goals that went into ExcelLibrary.
 
 The API should be as simple and intuitive as possible, and everything about it should be well-documented.
 
-## Limtited but extendable
+## Limited but extendable
 
 The aim of the project is to simplify reading from and writing to Excel workbooks (.xlsx). The library can distinguish values of different data types (using the `Cell.Type` property), but does not supporting any formatting properties. Creating new workbooks is not supported per se, but achievable by including a template workbook in your project. Thanks to the use of `IEnumerable<T>` collections in the library, you can query most objects using LINQ.
 
