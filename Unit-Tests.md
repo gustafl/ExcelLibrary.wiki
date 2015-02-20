@@ -19,11 +19,15 @@ See Workbook.
 
 ## Sheet
 
-* Get Sheet properties (`Id`, `Name`, `Path`, and `Hidden`).
-* Open a sheet without errors.
-* Get Sheet.Rows count.
-* Get Sheet.Columns count.
-* Make sure the total number of `Cell` objects are the same in `Sheet.Rows` and `Sheet.Columns`.
+* Get `Sheet.Name`.
+* Get `Sheet.Id`.
+* Get `Sheet.Path`.
+* Get `Sheet.Name`.
+* Open a sheet.
+* Get `Sheet.Rows` count.
+* Get `Sheet.Rows` count before calling `Sheet.Open()`.
+* Get `Sheet.Columns` count.
+* Make sure the total number of cells are the same in `Sheet.Rows` and `Sheet.Columns`.
 * Get all cells.
 * Get all cells on an empty sheet and make sure it returns an empty enumerable if possible, otherwise null.
 * Get a Sheet.Cell() by row index and column index.
