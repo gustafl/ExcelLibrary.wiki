@@ -64,7 +64,7 @@ These tests attempts to provoke exceptions. In all cases, the library should ret
 
 ### Cell
 
-* Get Cell properties (Type, Value)
-
+* Get `Cell.Type`.
+* Get `Cell.Value`.
 * Get row index.
 * Get column index.
