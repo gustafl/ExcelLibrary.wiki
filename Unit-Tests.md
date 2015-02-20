@@ -18,6 +18,7 @@ The above tests are fully implemented.
 * Get `Sheet.Id`.
 * Get `Sheet.Path`.
 * Get `Sheet.Hidden`.
+* Get `Sheet.Workbook`.
 * Open a sheet.
 * Get rows excluding hidden.
 * Get columns excluding hidden.
@@ -66,5 +67,5 @@ These tests attempts to provoke exceptions. In all cases, the library should ret
 
 * Get `Cell.Type`.
 * Get `Cell.Value`.
-* Get row index.
-* Get column index.
+* Get `Cell.Row`.
+* Get `Cell.Column`.
