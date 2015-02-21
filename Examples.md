@@ -1,5 +1,3 @@
-# Examples
-
 Let's begin with a few examples.
 
 ## Workbooks and sheets
