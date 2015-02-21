@@ -1,4 +1,4 @@
-There's a unit test project in the works. This page describes the tests planned for each class.
+This page lists the unit tests included in `ExcelLibrary.Tests`.
 
 ## Workbook and WorkbookOptions
 
@@ -35,7 +35,7 @@ There's a unit test project in the works. This page describes the tests planned 
 
 ### Failure checks (not implemented)
 
-These tests attempts to provoke exceptions. In all cases, the library should return null or empty collections rather than throwing exceptions.
+These tests attempt to provoke exceptions. In all cases, the library should return null or empty collections rather than throwing exceptions.
 
 * Try get rows before calling `Sheet.Open()`.
 * Try get a non-existing row by index.
@@ -45,6 +45,8 @@ These tests attempts to provoke exceptions. In all cases, the library should ret
 * Try get all cells on an empty sheet.
 * Try get a non-existing cell by row index and column index.
 * Try get a non-existing cell by name.
+* Try get a cell in a hidden row.
+* Try get a cell in a hidden column.
 
 ## Row
 
