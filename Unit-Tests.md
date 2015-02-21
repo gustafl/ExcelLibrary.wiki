@@ -10,8 +10,6 @@ There's a unit test project in the works. This page describes the tests planned 
 * Get sheets including hidden.
 * Get shared strings.
 
-The above tests are fully implemented.
-
 ## Sheet
 
 * Get `Sheet.Name`.
@@ -26,7 +24,8 @@ The above tests are fully implemented.
 * Get columns including hidden.
 * Get a row by index.
 * Get a column by index.
-* Get all cells on sheet.
+* Get all cells excluding hidden.
+* Get all cells including hidden.
 * Get a cell by row index and column index.
 * Get a cell by name.
 
@@ -34,7 +33,7 @@ The above tests are fully implemented.
 
 * Make sure the total number of cells are the same in `Sheet.Rows` and `Sheet.Columns`.
 
-### Failure checks
+### Failure checks (not implemented)
 
 These tests attempts to provoke exceptions. In all cases, the library should return null or empty collections rather than throwing exceptions.
 
@@ -65,7 +64,7 @@ These tests attempts to provoke exceptions. In all cases, the library should ret
 
 ## Cell
 
-* Get `Cell.Type`.
+* Get `Cell.Type` (not implemented).
 * Get `Cell.Value`.
 * Get `Cell.Row`.
 * Get `Cell.Column`.
