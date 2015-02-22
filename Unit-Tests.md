@@ -29,13 +29,11 @@ This page lists the unit tests included in `ExcelLibrary.Tests`.
 * Get a cell by row index and column index.
 * Get a cell by name.
 
-### Integrity checks
+The following test is an integrity check:
 
 * Make sure the total number of cells are the same in `Sheet.Rows` and `Sheet.Columns`.
 
-### Failure checks (not implemented)
-
-These tests attempt to provoke exceptions. In all cases, the library should return null or empty collections rather than throwing exceptions.
+The tests below attempt to provoke exceptions:
 
 * Try get rows before calling `Sheet.Open()`.
 * Try get a non-existing row by index.
@@ -48,6 +46,8 @@ These tests attempt to provoke exceptions. In all cases, the library should retu
 * Try get a cell in a hidden row.
 * Try get a cell in a hidden column.
 
+In all cases, the library should return `null` or empty collections rather than throwing exceptions.
+
 ## Row
 
 * Get `Row.Index`.
@@ -55,6 +55,7 @@ These tests attempt to provoke exceptions. In all cases, the library should retu
 * Get `Row.Sheet`.
 * Get all cells in row.
 * Get a cell in row by index.
+* Try get a cell in a hidden column in the row.
 
 ## Column
 
@@ -63,6 +64,7 @@ These tests attempt to provoke exceptions. In all cases, the library should retu
 * Get `Column.Sheet`.
 * Get all cells in column.
 * Get a cell in column by index.
+* Try get a cell in a hidden row in the column.
 
 ## Cell
 
