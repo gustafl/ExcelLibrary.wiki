@@ -68,16 +68,14 @@ Cells are the leaf nodes of the library. Apart from storing the cell value, cell
 
 ## Options
 
-When opening a workbook, you can set options.
+Before opening a workbook, you can set a few options. The `IncludeHidden` property is set to `false` by default, which means that hidden sheets, rows and columns are ignored by the library. Set it to `true` to return everything:
 
     Workbook workbook = new Workbook();
     WorkbookOptions options = new WorkbookOptions();
     options.IncludeHidden = true;
     workbook.Open("Book1.xlsx", options);
 
-The `IncludeHidden` property is set to false by default, which means that hidden sheets, rows and columns are ignored by the library. Set the property to true to return everything.
-
-There is also a `LoadSheets` property. It defaults to `true`, meaning that sheet contents are loaded automatically when the workbook is opened. Set it to `false` to prevent this. After the workbook is opened, you can then load sheets individually:
+There is also a `LoadSheets` property. It defaults to `true`, meaning that the contents of every sheet is loaded automatically when the workbook is opened. If this feels wasteful, you can set it to `false` to prevent auto-loading. After the workbook is opened, you can then load sheets individually:
 
     Workbook workbook = new Workbook();
     WorkbookOptions options = new WorkbookOptions();
