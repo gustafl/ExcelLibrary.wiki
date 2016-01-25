@@ -68,7 +68,7 @@ In all cases, the library should return `null` or empty collections rather than 
 
 ## Cell
 
-* Get `Cell.Type` (not implemented).
+* Get `Cell.Format`.
 * Get `Cell.Value`.
 * Get `Cell.Row`.
 * Get `Cell.Column`.
