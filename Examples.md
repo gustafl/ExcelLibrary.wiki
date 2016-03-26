@@ -55,7 +55,7 @@ The number of shortcut methods in the library are kept to a minimum, but since s
 
 ## Cells
 
-Cells are the leaf nodes of the library. Apart from storing the cell value, cells also contain a property for the datatype (not implemented yet), and references to its parent row and column.
+Cells are the leaf nodes of the library. Apart from storing the cell value, cells also contain a property for the datatype, and references to its parent row and column.
 
 ### Get all cells in a row or column
 
